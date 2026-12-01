@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Naga Neha Sri Alla</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a calm, light "analyst's desk" page. Big name, a live-feeling query terminal beside it, then towers as switchable tabs. */
+:root {
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8edf4;
+  --ink: #0d1a2c;
+  --muted: #53627b;
+  --line: #d7dee9;
+  --accent: #0a7a85;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9eff0;
+  --signal: #e8552b;
+  --term-bg: #0d1a2c;
+  --term-ink: #cfe0f5;
+  --term-dim: #7189a8;
+  --term-key: #5fd6cf;
+  --term-str: #ffb38f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --shadow: 0 1px 2px rgba(13,26,44,.06), 0 12px 32px -12px rgba(13,26,44,.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a111c;
+    --surface: #111b2b;
+    --surface-2: #17243a;
+    --ink: #e8eef7;
+    --muted: #9aa8bf;
+    --line: #1f2d45;
+    --accent: #43d1c9;
+    --accent-ink: #06222a;
+    --accent-soft: #123238;
+    --signal: #ff8a5c;
+    --term-bg: #070d16;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a111c;
+  --surface: #111b2b;
+  --surface-2: #17243a;
+  --ink: #e8eef7;
+  --muted: #9aa8bf;
+  --line: #1f2d45;
+  --accent: #43d1c9;
+  --accent-ink: #06222a;
+  --accent-soft: #123238;
+  --signal: #ff8a5c;
+  --term-bg: #070d16;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  overflow-x: hidden;
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 40; background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.08; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+section { padding-block: 44px; scroll-margin-top: 72px; }
+.sec-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; max-width: 640px; }
+.sec-head h2 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; }
+.sec-head p { color: var(--muted); }
+
+/* header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top-in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 16px; justify-content: space-between; }
+.brand { font-family: var(--font-display); font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 10px; letter-spacing: -.01em; }
+.brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 13px; }
+nav.links { display: flex; gap: 4px; align-items: center; }
+nav.links a.nl { text-decoration: none; font-size: 14px; color: var(--muted); padding: 8px 10px; border-radius: 8px; transition: color .2s, background .2s; }
+nav.links a.nl:hover { color: var(--ink); background: var(--surface-2); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: inline-grid; place-items: center; cursor: pointer; text-decoration: none; transition: transform .2s, border-color .2s, background .2s;
+}
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* hero */
+.hero { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(28px, 4.6vw, 52px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 14px 0 12px; white-space: nowrap; }
+.hero h1 .hl { color: var(--accent); }
+.role { font-family: var(--font-mono); font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; color: var(--ink); font-family: var(--font-body); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #2fb36b; position: relative; }
+.dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #2fb36b; opacity: 0; animation: ping 2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.5); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+.lede { max-width: 54ch; color: var(--muted); font-size: 18px; margin: 18px 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
+  text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-family: inherit;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.chip { font-family: var(--font-mono); font-size: 12px; padding: 6px 10px; border-radius: 8px; background: var(--surface-2); color: var(--ink); }
+
+.hero-side { display: grid; gap: 16px; min-width: 0; }
+.id-card { display: flex; align-items: center; gap: 18px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.avatar {
+  width: 84px; height: 104px; border-radius: 14px; flex: none; position: relative; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--accent), color-mix(in srgb, var(--accent) 35%, var(--ink)));
+  color: var(--accent-ink); font-family: var(--font-display); font-weight: 800; font-size: 34px; letter-spacing: -.03em;
+}
+.avatar::after { content: ""; position: absolute; left: 0; right: 0; height: 22px; top: -22px; background: linear-gradient(transparent, rgba(255,255,255,.35), transparent); animation: scan 4.5s ease-in-out infinite; }
+@keyframes scan { 0% { top: -22px; } 60%, 100% { top: 110%; } }
+.id-card b { font-family: var(--font-display); font-size: 20px; display: block; line-height: 1.2; }
+.id-card span { color: var(--muted); font-size: 14px; }
+.id-card .where { font-family: var(--font-mono); font-size: 12px; margin-top: 8px; display: block; color: var(--accent); }
+
+.term { background: var(--term-bg); color: var(--term-ink); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,.08); font-family: var(--font-mono); font-size: 12px; color: var(--term-dim); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a4a63; display: block; }
+.term-bar span { margin-left: 6px; }
+.term pre { margin: 0; padding: 16px 16px 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; overflow-x: auto; }
+.term .ln { display: block; white-space: pre; opacity: 0; animation: lnin .5s ease forwards; }
+.term .ln:nth-child(1) { animation-delay: .3s; } .term .ln:nth-child(2) { animation-delay: .8s; }
+.term .ln:nth-child(3) { animation-delay: 1.3s; } .term .ln:nth-child(4) { animation-delay: 1.8s; }
+.term .ln:nth-child(5) { animation-delay: 2.3s; } .term .ln:nth-child(6) { animation-delay: 2.9s; }
+@keyframes lnin { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.k { color: var(--term-key); } .s { color: var(--term-str); } .d { color: var(--term-dim); }
+.cur { display: inline-block; width: 8px; height: 15px; background: var(--term-key); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; }
+.stat { padding: 22px 24px; border-right: 1px solid var(--line); }
+.stat:last-child { border-right: 0; }
+.stat b { font-family: var(--font-display); font-size: clamp(30px, 4vw, 42px); font-weight: 800; letter-spacing: -.03em; display: block; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 14px; display: block; margin-top: 8px; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; }
+.about p + p { margin-top: 16px; }
+.about p { color: var(--muted); font-size: 17px; }
+.about p strong { color: var(--ink); font-weight: 600; }
+.focus-list { display: grid; gap: 10px; align-content: start; }
+.focus { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: transform .25s, border-color .25s; }
+.focus:hover { transform: translateX(6px); border-color: var(--accent); }
+.focus svg { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.focus b { font-weight: 600; font-size: 15px; display: block; }
+.focus span { font-size: 13px; color: var(--muted); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.skill { padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; min-width: 0; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.skill:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--accent); }
+.skill .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.skill .ico svg { width: 22px; height: 22px; }
+.skill h3 { font-size: 20px; font-weight: 700; }
+.skill p { color: var(--muted); font-size: 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tag { font-family: var(--font-mono); font-size: 11.5px; padding: 4px 9px; border-radius: 6px; background: var(--surface-2); color: var(--ink); }
+
+/* experience */
+.exp { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 32px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.exp .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: grid; gap: 6px; align-content: start; }
+.exp .when b { color: var(--accent); font-weight: 500; }
+.exp h3 { font-size: 26px; font-weight: 800; }
+.exp h3 small { font-family: var(--font-body); font-weight: 500; font-size: 16px; color: var(--muted); letter-spacing: 0; }
+.exp .sum { color: var(--muted); margin: 8px 0 18px; }
+ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+ul.ticks li { position: relative; padding-left: 28px; font-size: 15.5px; }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2.5px solid var(--accent); border-bottom: 2.5px solid var(--accent); transform: rotate(-45deg) scale(.9); }
+
+/* towers */
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.tab { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font: 600 14.5px var(--font-body); cursor: pointer; transition: all .2s; white-space: nowrap; }
+.tab .n { font-family: var(--font-mono); font-size: 11px; opacity: .7; }
+.tab:hover { color: var(--ink); border-color: var(--accent); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.panel { margin-top: 16px; padding: 32px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); animation: panelin .45s ease; }
+@keyframes panelin { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.panel h3 { font-size: clamp(24px, 3.4vw, 32px); font-weight: 800; }
+.panel .sub { color: var(--muted); margin: 8px 0 22px; max-width: 62ch; }
+.note { margin-top: 22px; font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+
+/* automation */
+.auto { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.auto .copy { padding: 36px; display: grid; gap: 14px; align-content: center; }
+.auto h3 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 800; }
+.auto p { color: var(--muted); }
+.auto .code { background: var(--term-bg); color: var(--term-ink); padding: 28px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.8; overflow-x: auto; display: grid; align-content: center; min-width: 0; }
+.auto .code div { white-space: pre; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.1); margin: 10px 0 4px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--term-key); border-radius: 99px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+.in .bar i { width: 100%; }
+
+/* certs, achievements, edu */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.cert { padding: 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); display: flex; gap: 16px; align-items: flex-start; transition: transform .3s, border-color .3s; min-width: 0; }
+.cert:hover { transform: translateY(-4px); border-color: var(--accent); }
+.badge { width: 46px; height: 46px; border-radius: 12px; flex: none; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 20px; background: var(--ink); color: var(--bg); }
+.cert b { display: block; font-weight: 600; line-height: 1.35; }
+.cert span { font-size: 13.5px; color: var(--muted); display: block; margin-top: 4px; }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 99px; background: color-mix(in srgb, var(--signal) 16%, transparent); color: var(--signal); margin-top: 8px; }
+.ach { padding: 24px; border-radius: 16px; background: var(--surface-2); display: grid; gap: 8px; align-content: start; }
+.ach svg { width: 26px; height: 26px; color: var(--signal); }
+.ach b { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
+.ach p { color: var(--muted); font-size: 14.5px; }
+.edu { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 32px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.edu h3 { font-size: 24px; font-weight: 800; }
+.edu p { color: var(--muted); margin-top: 4px; }
+.cgpa { font-family: var(--font-display); font-weight: 800; font-size: 44px; color: var(--accent); line-height: 1; text-align: right; }
+.cgpa small { display: block; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 6px; }
+
+/* contact */
+.contact { padding: 48px; border-radius: 26px; background: var(--ink); color: var(--bg); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); box-shadow: 0 0 0 60px color-mix(in srgb, var(--bg) 4%, transparent), 0 0 0 120px color-mix(in srgb, var(--bg) 3%, transparent); pointer-events: none; }
+.contact h2 { font-size: clamp(32px, 5vw, 52px); font-weight: 800; }
+.contact p { color: color-mix(in srgb, var(--bg) 70%, transparent); margin-top: 14px; max-width: 40ch; }
+.rows { display: grid; gap: 12px; position: relative; min-width: 0; }
+.row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 9%, transparent); border: 1px solid color-mix(in srgb, var(--bg) 16%, transparent); min-width: 0; }
+.row svg.i { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.row .t { min-width: 0; flex: 1; }
+.row .t small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .65; }
+.row .t span { overflow-wrap: anywhere; user-select: all; font-weight: 500; }
+.row .acts { display: flex; gap: 6px; flex: none; }
+.mini { width: 36px; height: 36px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); background: transparent; color: var(--bg); display: grid; place-items: center; cursor: pointer; text-decoration: none; transition: background .2s, transform .2s; }
+.mini:hover { background: color-mix(in srgb, var(--bg) 16%, transparent); transform: translateY(-2px); }
+.mini svg { width: 16px; height: 16px; }
+footer { padding-block: 32px 110px; color: var(--muted); font-size: 14px; text-align: center; }
+
+/* floating call */
+.fab-wrap { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.fab { width: 58px; height: 58px; border-radius: 50%; border: 0; background: var(--signal); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 28px -6px color-mix(in srgb, var(--signal) 70%, transparent); position: relative; }
+.fab svg { width: 26px; height: 26px; animation: ring 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+.fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--signal); animation: ping 2.4s ease-out infinite; }
+@keyframes ring { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(-16deg); } 78% { transform: rotate(14deg); } 82% { transform: rotate(-10deg); } 86% { transform: rotate(8deg); } 90% { transform: rotate(0); } }
+.call-card { width: min(300px, calc(100vw - 32px)); padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; gap: 12px; animation: panelin .25s ease; }
+.call-card b { font-family: var(--font-display); font-size: 18px; }
+.call-card .num { font-family: var(--font-mono); font-size: 17px; user-select: all; }
+.call-card .btns { display: flex; gap: 8px; }
+.call-card .btn { padding: 10px 14px; font-size: 14px; flex: 1; justify-content: center; }
+
+/* polish */
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; width: 100%; height: 3px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--signal)); z-index: 70; }
+.hero { position: relative; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -30px -10px; z-index: -1; pointer-events: none; filter: blur(46px); opacity: .55;
+  background: radial-gradient(360px 260px at 12% 20%, color-mix(in srgb, var(--accent) 38%, transparent), transparent 70%),
+              radial-gradient(320px 240px at 88% 70%, color-mix(in srgb, var(--signal) 30%, transparent), transparent 70%);
+  animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(22px, -14px, 0); } }
+.hero h1 .hl { background: linear-gradient(90deg, var(--accent), var(--signal), var(--accent)); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 7s linear infinite; }
+@keyframes shine { to { background-position: 220% center; } }
+.id-card { transition: transform .35s ease, box-shadow .35s ease; }
+.id-card:hover { transform: translateY(-4px) rotate(-.6deg); }
+.marquee { margin: 8px calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 36px; padding-block: 14px; overflow: hidden; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.mq { font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; padding-right: 40px; display: inline-flex; align-items: center; gap: 40px; }
+.mq::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .6; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.stat b { color: var(--accent); }
+.stat { transition: background .25s; }
+.stat:hover { background: var(--surface-2); }
+.sec-head h2::after { content: ""; display: block; width: 56px; height: 4px; border-radius: 4px; margin-top: 14px; background: linear-gradient(90deg, var(--accent) 70%, var(--signal) 70%); }
+.exp, .panel { position: relative; overflow: hidden; }
+.exp::before, .panel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--signal)); }
+.tab[aria-selected="true"] { box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--ink) 60%, transparent); }
+.skill { position: relative; overflow: hidden; }
+.skill::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--signal)); transition: width .45s ease; }
+.skill:hover::after { width: 100%; }
+
+/* reveal */
+.rv.pre { opacity: 0; transform: translateY(22px); }
+.rv { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+
+@media (max-width: 860px) {
+  section { padding-block: 32px; }
+  .hero, .about, .auto, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 32px; padding-top: 36px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(even) { border-right: 0; }
+  .stat:nth-child(-n+4) { border-bottom: 1px solid var(--line); }
+  .stat:nth-child(5) { grid-column: 1 / -1; border-right: 0; }
+  .exp { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 18px; }
+  .panel { padding: 22px; }
+  .contact { padding: 28px; }
+  nav.links a.nl { display: none; }
+  .auto .copy { padding: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .term .ln { opacity: 1; }
+  .rv.pre { opacity: 1; transform: none; }
+  .bar i { width: 100%; }
+}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.5H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1v5.8h-4v-5.15c0-1.23-.02-2.8-1.7-2.8-1.7 0-1.96 1.33-1.96 2.7v5.25h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm2 .7v.1l7 5 7-5v-.1l-.1-.2H5.1zm14 2.5-6.4 4.55a1 1 0 0 1-1.2 0L5 9.7v7.8h14z" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 3h9a2 2 0 0 1 2 2v11h-2V5H8zM5 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v10h9V9z" fill="currentColor"/></symbol>
+  <symbol id="i-mail2" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8.2 7.5 9.5 4.4-1.3 7.5-5 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.5 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="15" y="16" width="6" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4M6 16v-4h12v4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 5.6a3 3 0 0 1 0 5.8M18.5 14.7c1.4.7 2.2 2 2.5 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark">NN</span><span>Naga Neha</span></a>
+    <nav class="links" aria-label="Sections">
+      <a class="nl" href="#about">About</a>
+      <a class="nl" href="#skills">Skills</a>
+      <a class="nl" href="#experience">Experience</a>
+      <a class="nl" href="#towers">Projects</a>
+      <a class="nl" href="#certs">Certifications</a>
+      <a class="nl" href="#contact">Contact</a>
+      <a class="icon-btn" data-linkedin href="https://www.linkedin.com/in/alla-naga-neha-sri-679162256/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg><use href="#i-in"/></svg></a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme"><svg><use href="#i-sun"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <div class="hero">
+    <div>
+      <div class="role"><span class="status"><i class="dot"></i>Open to cybersecurity roles</span><span>Hyderabad, India</span></div>
+      <h1>Naga Neha <span class="hl">Sri Alla</span></h1>
+      <p class="role" style="font-size:15px;color:var(--ink)">Security Transformation Analyst at Accenture</p>
+      <p style="margin-top:14px;font-size:15.5px;max-width:54ch"><strong>I'm open to cybersecurity roles</strong>, including Security Analyst, Email Security (Proofpoint) Analyst and Security Researcher positions.</p>
+      <p class="lede">I work across email security, SIEM and threat investigation, cloud security, network security and Zero Trust workload operations. I care about clear investigation notes, careful validation and handovers other people can follow.</p>
+      <div class="cta">
+        <a class="btn primary" data-linkedin href="https://www.linkedin.com/in/alla-naga-neha-sri-679162256/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>View LinkedIn</a>
+        <button class="btn dark" type="button" data-opencall><svg><use href="#i-phone"/></svg>Call me</button>
+        <a class="btn" href="#contact"><svg><use href="#i-mail2"/></svg>Get in touch</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Proofpoint</span><span class="chip">Microsoft Sentinel</span><span class="chip">Azure Key Vault</span><span class="chip">Palo Alto</span><span class="chip">Illumio</span>
+      </div>
+    </div>
+
+    <div class="hero-side">
+      <div class="id-card">
+        <div class="avatar" aria-hidden="true">NN</div>
+        <div>
+          <b>Naga Neha Sri Alla</b>
+          <span>Security Transformation Analyst</span>
+          <span class="where">Accenture · since July 2024</span>
+        </div>
+      </div>
+      <div class="term" role="img" aria-label="Illustrative Microsoft Sentinel KQL hunting query">
+        <div class="term-bar"><i></i><i></i><i></i><span>sentinel · hunting query (illustrative)</span></div>
+        <pre><span class="ln"><span class="k">SigninLogs</span></span><span class="ln"><span class="d">| </span><span class="k">where</span> TimeGenerated &gt; <span class="k">ago</span>(<span class="s">24h</span>)</span><span class="ln"><span class="d">| </span><span class="k">where</span> ResultType != <span class="s">0</span></span><span class="ln"><span class="d">| </span><span class="k">summarize</span> Failures = <span class="k">count</span>() <span class="k">by</span> UserPrincipalName, IPAddress</span><span class="ln"><span class="d">| </span><span class="k">where</span> Failures &gt; <span class="s">10</span></span><span class="ln"><span class="d">// </span>triage, enrich, document, escalate <span class="cur"></span></span></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="track">
+    <span class="mq">Proofpoint EFD</span><span class="mq">TAP</span><span class="mq">TRAP</span><span class="mq">Microsoft Sentinel</span><span class="mq">KQL</span><span class="mq">Azure Key Vault</span><span class="mq">Palo Alto Panorama</span><span class="mq">Prisma Access</span><span class="mq">GlobalProtect</span><span class="mq">Illumio PCE</span><span class="mq">MITRE ATT&amp;CK</span><span class="mq">SPF · DKIM · DMARC</span><span class="mq">PowerShell</span><span class="mq">Microsoft Defender</span>
+    <span class="mq">Proofpoint EFD</span><span class="mq">TAP</span><span class="mq">TRAP</span><span class="mq">Microsoft Sentinel</span><span class="mq">KQL</span><span class="mq">Azure Key Vault</span><span class="mq">Palo Alto Panorama</span><span class="mq">Prisma Access</span><span class="mq">GlobalProtect</span><span class="mq">Illumio PCE</span><span class="mq">MITRE ATT&amp;CK</span><span class="mq">SPF · DKIM · DMARC</span><span class="mq">PowerShell</span><span class="mq">Microsoft Defender</span>
+  </div></div>
+
+  <div class="stats rv" id="stats">
+    <div class="stat"><b data-count="80" data-suffix="+">80+</b><span>types of incidents handled across all towers</span></div>
+    <div class="stat"><b data-count="25" data-suffix="+">25+</b><span>configuration changes carried out</span></div>
+    <div class="stat"><b data-count="5">5</b><span>security towers worked across</span></div>
+    <div class="stat"><b data-count="500" data-suffix="+">500+</b><span>Windows servers checked by my PowerShell automation</span></div>
+    <div class="stat"><b data-count="3">3</b><span>security certifications earned</span></div>
+  </div>
+
+  <section id="about">
+    <div class="about">
+      <div class="rv">
+        <div class="sec-head"><span class="eyebrow">About me</span><h2>Enterprise security across five technology areas</h2></div>
+        <p>I am a <strong>Security Transformation Analyst</strong> with enterprise cybersecurity experience across several technology areas. My work includes reviewing security alerts, investigating suspicious email and network activity, supporting security policy and access changes, maintaining cloud security objects and validating workload status.</p>
+        <p>I enjoy collaborating with technical teams during operational handovers. I value <strong>clear investigation notes</strong>, careful validation and cross-team collaboration. I am also well versed in core networking concepts.</p>
+      </div>
+      <div class="focus-list rv">
+        <div class="focus"><svg><use href="#i-radar"/></svg><div><b>Threat detection and investigation</b><span>Alerts, IOCs, hunting and escalation</span></div></div>
+        <div class="focus"><svg><use href="#i-mail2"/></svg><div><b>Email security</b><span>Phishing, sender authentication, quarantine</span></div></div>
+        <div class="focus"><svg><use href="#i-cloud"/></svg><div><b>Cloud security</b><span>Key Vault access, secrets, keys and certificates</span></div></div>
+        <div class="focus"><svg><use href="#i-net"/></svg><div><b>Network security and Zero Trust</b><span>Firewall policy, VPN, workload visibility</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head rv"><span class="eyebrow">Technical skills</span><h2>Tools and areas I work in</h2><p>Platforms and security areas from my project experience.</p></div>
+    <div class="skills">
+      <article class="skill rv">
+        <div class="ico"><svg><use href="#i-mail2"/></svg></div>
+        <h3>Email and threat security</h3>
+        <p>Proofpoint EFD, TAP and TRAP. Phishing investigation, email headers and message traces, suspicious URL and domain analysis, quarantine, allow and block lists, sender authentication.</p>
+        <div class="tags"><span class="tag">SPF</span><span class="tag">DKIM</span><span class="tag">DMARC</span><span class="tag">TLS</span></div>
+      </article>
+      <article class="skill rv">
+        <div class="ico"><svg><use href="#i-radar"/></svg></div>
+        <h3>SIEM and threat detection</h3>
+        <p>Microsoft Sentinel, KQL and Log Analytics. Security event analysis, detection and hunting workflows, alert and incident investigation.</p>
+        <div class="tags"><span class="tag">Analytics Rules</span><span class="tag">Hunting Queries</span><span class="tag">Workbooks</span><span class="tag">MITRE ATT&amp;CK</span></div>
+      </article>
+      <article class="skill rv">
+        <div class="ico"><svg><use href="#i-cloud"/></svg></div>
+        <h3>Cloud security</h3>
+        <p>Microsoft Azure Key Vault administration and operations covering access policies, secrets, keys and certificates.</p>
+        <div class="tags"><span class="tag">Access Policies</span><span class="tag">Secrets</span><span class="tag">Keys</span><span class="tag">Certificates</span></div>
+      </article>
+      <article class="skill rv">
+        <div class="ico"><svg><use href="#i-net"/></svg></div>
+        <h3>Network security</h3>
+        <p>Palo Alto Panorama, Prisma Access and GlobalProtect. Firewall event investigation, URL filtering, allowlisting and blocking, VPN troubleshooting. Solid grounding in networking concepts.</p>
+        <div class="tags"><span class="tag">Panorama</span><span class="tag">Prisma Access</span><span class="tag">GlobalProtect</span><span class="tag">URL Filtering</span><span class="tag">Networking Concepts</span></div>
+      </article>
+      <article class="skill rv">
+        <div class="ico"><svg><use href="#i-lock"/></svg></div>
+        <h3>Endpoint and Zero Trust</h3>
+        <p>Illumio PCE and VEN, workload visibility and status validation, VEN connectivity investigation, Microsoft Defender fundamentals and EDR concepts.</p>
+        <div class="tags"><span class="tag">Illumio PCE</span><span class="tag">VEN</span><span class="tag">Defender</span><span class="tag">EDR</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head rv"><span class="eyebrow">Professional experience</span><h2>Where I work now</h2></div>
+    <div class="exp rv">
+      <div class="when"><b>July 2024 – Present</b><span>Hyderabad, India</span></div>
+      <div>
+        <h3>Security Transformation Analyst <small>· Accenture</small></h3>
+        <p class="sum" style="margin-bottom:0">Supporting enterprise security operations across the Email, Endpoint, Network and Cloud Security towers. See the project experience below for the work in each tower.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="towers">
+    <div class="sec-head rv"><span class="eyebrow">Project experience</span><h2>Five security towers</h2><p>Select a tower to see what I worked on. Client-specific identifiers and sensitive configurations are intentionally left out.</p></div>
+    <div class="rv">
+      <div class="tabs" role="tablist" aria-label="Security towers">
+        <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1"><span class="n">01</span>Proofpoint</button>
+        <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1"><span class="n">02</span>Azure Key Vault</button>
+        <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1"><span class="n">03</span>Microsoft Sentinel</button>
+        <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4" tabindex="-1"><span class="n">04</span>Palo Alto</button>
+        <button class="tab" role="tab" id="t5" aria-selected="false" aria-controls="p5" tabindex="-1"><span class="n">05</span>Illumio</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <h3>Proofpoint Email Security</h3>
+        <p class="sub">Email security administration, threat investigation and sender authentication operations.</p>
+        <ul class="ticks">
+          <li>Reviewed suspicious email activity using Proofpoint EFD, TAP and TRAP, and analysed headers, message traces, URLs, domains and quarantine events.</li>
+          <li>Managed sender allowlisting, blocklisting and non-permitted sender handling. Investigated sender and domain reputation and authentication issues.</li>
+          <li>Supported email routing changes, DMARC-related exclusions, spam-rule tuning, external email banner configuration and banner exclusions.</li>
+          <li>Worked on email-bombing mitigation controls, quarantine handling, abuse-mailbox post-processing and message-retention configuration.</li>
+          <li>Supported attachment-size policy changes and exception handling, including large-attachment delivery investigations.</li>
+          <li>Worked with SPF and DKIM updates, TLS domain configuration, digest settings and Azure user-profile configuration within Proofpoint operations.</li>
+          <li>Added and removed users' access to Proofpoint portals based on access requirements.</li>
+        </ul>
+        <div class="tags" style="margin-top:22px"><span class="tag">EFD</span><span class="tag">TAP</span><span class="tag">TRAP</span><span class="tag">SPF / DKIM / DMARC</span><span class="tag">Access Provisioning</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <h3>Microsoft Azure Key Vault Management</h3>
+        <p class="sub">Key Vault access administration and lifecycle operations for secrets, keys and certificates.</p>
+        <ul class="ticks">
+          <li>Worked on access policy creation and updates.</li>
+          <li>Supported certificate creation and renewal.</li>
+          <li>Performed expired certificate, key and secret disablement or deletion activities.</li>
+          <li>Supported secret creation and secret-value updates.</li>
+          <li>Validated application access and coordinated access provisioning and issue resolution with cloud and application teams.</li>
+        </ul>
+        <div class="tags" style="margin-top:22px"><span class="tag">Azure Key Vault</span><span class="tag">Access Policies</span><span class="tag">Secrets</span><span class="tag">Keys</span><span class="tag">Certificates</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <h3>Microsoft Sentinel: SIEM, threat hunting and detection</h3>
+        <p class="sub">Security event investigation, KQL-based hunting and detection workflows.</p>
+        <ul class="ticks">
+          <li>Worked with Microsoft Sentinel and KQL for security monitoring and investigation.</li>
+          <li>Worked with Analytics Rules, Scheduled Query Rules, Hunting Queries, Workbooks, Incidents and Alerts, Automation Rules and Playbooks.</li>
+          <li>Considered asset and account context when prioritising similar detections, including differences between user endpoints and sensitive production systems.</li>
+          <li>Used threat-hunting approaches to explore historical telemetry beyond rule-based alerts and relate activity to MITRE ATT&amp;CK techniques.</li>
+          <li>Investigated use cases involving suspicious domains and IPs, phishing and email-borne threats, malware-related activity and potential insider-threat indicators.</li>
+          <li>Worked with scenarios involving after-hours access, unusual data transfers, access outside expected scope and other anomalous activity.</li>
+          <li>Worked with Phishing Triage Agent and Intelligence Briefing Agent use cases in the security operations context.</li>
+        </ul>
+        <div class="tags" style="margin-top:22px"><span class="tag">Microsoft Sentinel</span><span class="tag">KQL</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Threat Hunting</span><span class="tag">Automation</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <h3>Palo Alto Firewall and Panorama</h3>
+        <p class="sub">Firewall administration support, access steering and policy lifecycle activities.</p>
+        <ul class="ticks">
+          <li>Created Prisma Access traffic-steering policies to allow selected users.</li>
+          <li>Added and removed users in Panorama.</li>
+          <li>Added URLs to allowlists and supported URL and domain blocking using EDL-related controls.</li>
+          <li>Participated in decommissioning unused firewall policies.</li>
+          <li>Participated in Panorama separation and firewall upgrade activities.</li>
+        </ul>
+        <div class="tags" style="margin-top:22px"><span class="tag">Panorama</span><span class="tag">Prisma Access</span><span class="tag">GlobalProtect</span><span class="tag">URL Filtering</span><span class="tag">EDL</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <h3>Illumio: Zero Trust microsegmentation</h3>
+        <p class="sub">Workload visibility, status validation and lifecycle maintenance in Illumio PCE.</p>
+        <ul class="ticks">
+          <li>Checked server and workload status through Illumio PCE and coordinated with relevant teams to investigate offline status.</li>
+          <li>Cross-validated workload and server status using CMDB records, Command Prompt and Illumio.</li>
+          <li>Identified offline workloads and removed them from the Illumio PCE dashboard as part of workload visibility maintenance.</li>
+          <li>Identified retired servers and removed them from the platform.</li>
+          <li>Worked with server-management teams on status investigation and follow-up.</li>
+        </ul>
+        <div class="tags" style="margin-top:22px"><span class="tag">Illumio PCE</span><span class="tag">VEN</span><span class="tag">Workload Visibility</span><span class="tag">Zero Trust</span><span class="tag">CMDB Validation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="automation" style="padding-top:0">
+    <div class="auto rv" id="autoBox">
+      <div class="copy">
+        <span class="eyebrow">Additional technical achievement</span>
+        <h3>PowerShell certificate checker</h3>
+        <p>I developed a PowerShell automation that verifies DigiCert certificate availability across more than 500 Windows servers. It runs connectivity and administrative-access checks, then produces consolidated CSV reports that separate compliant servers from non-compliant ones.</p>
+        <div class="tags"><span class="tag">PowerShell</span><span class="tag">DigiCert</span><span class="tag">CSV reporting</span></div>
+      </div>
+      <div class="code" aria-hidden="true">
+<div><span class="d"># certificate availability run</span></div>
+<div><span class="k">servers</span>      500+ Windows servers</div>
+<div><span class="k">checks</span>       connectivity, admin access</div>
+<div><span class="k">output</span>       compliant / non-compliant CSV</div>
+<div class="bar"><i></i></div>
+<div><span class="s">report ready</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="sec-head rv"><span class="eyebrow">Certifications</span><h2>Credentials</h2></div>
+    <div class="grid3">
+      <div class="cert rv"><div class="badge">P</div><div><b>Proofpoint Certified AI Email Security Specialist</b><span>Proofpoint</span></div></div>
+      <div class="cert rv"><div class="badge">M</div><div><b>Microsoft Certified: Security Operations Analyst Associate (SC-200)</b><span>Microsoft</span></div></div>
+      <div class="cert rv"><div class="badge">I</div><div><b>Illumio ZTS Associate</b><span>Illumio</span></div></div>
+    </div>
+  </section>
+
+  <section id="achievements" style="padding-top:0">
+    <div class="sec-head rv"><span class="eyebrow">Achievements and knowledge sharing</span><h2>Recognition and impact</h2></div>
+    <div class="grid3">
+      <div class="ach rv"><svg><use href="#i-star"/></svg><b>Monthly Performer Recognition</b><p>Recognised as a Monthly Performer during a recent two-month period for consistent performance, dedication and contributions to project operations.</p></div>
+      <div class="ach rv"><svg><use href="#i-people"/></svg><b>Cross-Tower Knowledge Transfer</b><p>Took part in knowledge-transfer sessions across Email, Endpoint, Network and Cloud Security, supporting technical knowledge sharing, process documentation and operational transition.</p></div>
+      <div class="ach rv"><svg><use href="#i-bolt"/></svg><b>Certificate Availability Automation</b><p>Created a PowerShell-based validation workflow covering more than 500 Windows servers, with consolidated CSV reporting.</p></div>
+    </div>
+  </section>
+
+  <section id="education" style="padding-top:0">
+    <div class="sec-head rv"><span class="eyebrow">Education</span><h2>Where I studied</h2></div>
+    <div class="edu rv">
+      <div>
+        <h3>Bachelor's in Electronics and Communication Engineering</h3>
+        <p>LBRCE · 2020–2024</p>
+        <p>Minor: Artificial Intelligence and Data Science</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="contact rv">
+      <div style="position:relative">
+        <span class="eyebrow" style="color:var(--accent)">Let's connect</span>
+        <h2 style="margin-top:12px">Open to cybersecurity opportunities.</h2>
+        <p>For roles, professional discussions and collaboration, reach me by phone, email or LinkedIn.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <svg class="i"><use href="#i-phone"/></svg>
+          <div class="t"><small>Phone</small><span>+91 9515229156</span></div>
+          <div class="acts">
+            <a class="mini" href="tel:+919515229156" aria-label="Call Naga Neha"><svg><use href="#i-phone"/></svg></a>
+            <button class="mini" type="button" data-copy="+91 9515229156" aria-label="Copy phone number"><svg><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="i"><use href="#i-mail"/></svg>
+          <div class="t"><small>Email</small><span>nehasrinaga3009@gmail.com</span></div>
+          <div class="acts">
+            <a class="mini" href="mailto:nehasrinaga3009@gmail.com" aria-label="Email Naga Neha"><svg><use href="#i-mail"/></svg></a>
+            <button class="mini" type="button" data-copy="nehasrinaga3009@gmail.com" aria-label="Copy email address"><svg><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <div class="row">
+          <svg class="i"><use href="#i-in"/></svg>
+          <div class="t"><small>LinkedIn</small><span>Naga Neha Sri Alla</span></div>
+          <div class="acts">
+            <a class="mini" data-linkedin href="https://www.linkedin.com/in/alla-naga-neha-sri-679162256/" target="_blank" rel="noopener" aria-label="Open LinkedIn profile"><svg><use href="#i-in"/></svg></a>
+          </div>
+        </div>
+        <p id="copied" role="status" style="font-family:var(--font-mono);font-size:12px;min-height:18px;margin:0;color:var(--accent)"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Naga Neha Sri Alla · Cybersecurity Analyst</footer>
+</main>
+
+<div class="fab-wrap">
+  <div class="call-card" id="callCard" hidden>
+    <b>Call Naga Neha</b>
+    <span class="num">+91 9515229156</span>
+    <div class="btns">
+      <a class="btn primary" href="tel:+919515229156"><svg><use href="#i-phone"/></svg>Call</a>
+      <button class="btn" type="button" data-copy="+91 9515229156"><svg><use href="#i-copy"/></svg>Copy</button>
+    </div>
+  </div>
+  <button class="fab" id="fab" type="button" aria-label="Call Naga Neha" aria-expanded="false" aria-controls="callCard"><svg><use href="#i-phone"/></svg></button>
+</div>
+
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* LinkedIn: replace this one value with the full profile address. */
+  var LINKEDIN_URL = "https://www.linkedin.com/in/alla-naga-neha-sri-679162256/";
+  $$("[data-linkedin]").forEach(function (a) { a.href = LINKEDIN_URL; });
+
+  /* theme */
+  var root = document.documentElement;
+  $("#themeBtn").addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+
+  /* tabs */
+  var tabs = $$(".tab");
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      p.hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+      if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); n.focus(); select(n); n.scrollIntoView({ inline: "center", block: "nearest" }); }
+    });
+  });
+
+  /* copy + call card */
+  var note = $("#copied");
+  function flash(msg) { note.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(function () { note.textContent = ""; }, 2200); }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); flash("Copied " + text); } catch (e) { flash("Select the text and copy it"); }
+    document.body.removeChild(ta);
+  }
+  $$("[data-copy]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash("Copied " + text); }, function () { fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+    });
+  });
+  var fab = $("#fab"), card = $("#callCard");
+  function toggleCall(open) {
+    var o = typeof open === "boolean" ? open : card.hidden;
+    card.hidden = !o;
+    fab.setAttribute("aria-expanded", o ? "true" : "false");
+  }
+  fab.addEventListener("click", function () { toggleCall(); });
+  $$("[data-opencall]").forEach(function (b) { b.addEventListener("click", function () { toggleCall(true); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggleCall(false); });
+
+  /* scroll progress */
+  var bar = $("#progress");
+  function prog() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+  }
+  window.addEventListener("scroll", prog, { passive: true });
+  prog();
+
+  /* count-up */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(el) {
+    var end = parseFloat(el.getAttribute("data-count")), dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    var suf = el.getAttribute("data-suffix") || "", t0 = null, dur = 1400;
+    function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * e).toFixed(dec) + (p === 1 ? suf : "");
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* reveal on scroll, with a timed fallback so nothing stays hidden */
+  var items = $$(".rv");
+  if (!reduce && "IntersectionObserver" in window) {
+    var h = window.innerHeight;
+    items.forEach(function (el) { if (el.getBoundingClientRect().top > h) el.classList.add("pre"); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.remove("pre");
+          e.target.classList.add("in");
+          if (e.target.id === "stats") $$("[data-count]", e.target).forEach(countUp);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { items.forEach(function (el) { el.classList.remove("pre"); el.classList.add("in"); }); }, 6000);
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+
+</body>
+</html>
